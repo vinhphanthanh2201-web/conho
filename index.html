@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Women's Day 🌸</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at center, #3a003a, #000);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+
+        /* SVG hoa chính */
+        svg {
+            width: 300px;
+            height: 300px;
+        }
+
+        path {
+            fill: none;
+            stroke: #ff7ba9;
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 8px #ff9ecf);
+        }
+
+        #text {
+            fill: #ffb6c1;
+            font-size: 18px;
+            text-anchor: middle;
+            filter: drop-shadow(0 0 5px #ffb6c1);
+        }
+
+        /* Hiệu ứng hoa rơi */
+        .flower {
+            position: fixed;
+            top: -50px;
+            font-size: 22px;
+            animation: fall linear forwards;
+            color: pink;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Phong thư */
+        .envelope {
+            position: absolute;
+            bottom: 60px;
+            background: linear-gradient(145deg, #ff8fab, #ffb6c1);
+            width: 160px;
+            height: 100px;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(255, 192, 203, 0.7);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 50px solid #ff6f91;
+            transform: translateY(-50%);
+        }
+
+        .envelope span {
+            position: relative;
+            z-index: 1;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Thư bật lên */
+        .letter {
+            position: absolute;
+            bottom: 180px;
+            background: rgba(255, 240, 245, 0.95);
+            color: #5c0033;
+            width: 280px;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.7);
+        }
+
+        .letter.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hoa và chữ -->
+    <svg viewBox="-100 0 200 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <path id="shape" d="M0,21.054
+        C0,21.054 24.618,-15.165 60.750,8.554
+        C93.249,29.888 57.749,96.888 0,117.388
+        C-57.749,96.888 -93.249,29.888 -60.750,8.554
+        C-24.618,-15.165 0,21.054 0,21.054z" />
+        </defs>
+        <path id="partialPath"></path>
+        <text id="text">
+            <textPath href="#shape" startOffset="50%">Happy Women’s Day 💖</textPath>
+        </text>
+    </svg>
+
+    <!-- Phong thư -->
+    <div class="envelope" id="envelope">
+        <span>Nhấn để mở thư 💌</span>
+    </div>
+
+    <!-- Thư -->
+    <div class="letter" id="letter">
+        <h3>Gửi mẹ yêu 💌</h3>
+        <p>
+
+            Con biết có thể con không nói ra nhiều, nhưng thật sự con luôn biết ơn mẹ vì đã hy sinh, lo lắng và yêu
+            thương con từng chút một.
+
+            Cảm ơn mẹ vì đã luôn là điểm tựa, là người cho con thấy thế nào là yêu thương thật lòng và mạnh mẽ đến
+            nhường nào.
+
+            Nhân dịp này, con chỉ muốn nói:
+
+            Chúc mẹ luôn khỏe mạnh, bình an và thật hạnh phúc.
+
+            🌷 Con của mẹ ❤️</p>
+    </div>
+
+    <script>
+        // Hiệu ứng hoa rơi
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.innerText = '🌸';
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = 3 + Math.random() * 3 + 's';
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 6000);
+        }
+        setInterval(createFlower, 400);
+
+        // Hiệu ứng hoa nở
+        document.addEventListener('DOMContentLoaded', () => {
+            const shape = document.getElementById('shape');
+            const partialPath = document.getElementById('partialPath');
+            const pathLength = shape.getTotalLength();
+
+            let progress = 0;
+            function draw() {
+                progress += 2;
+                if (progress > pathLength) progress = 0;
+                const d = shape.getPointAtLength(progress);
+                partialPath.setAttribute('d', shape.getAttribute('d').substring(0, progress));
+                requestAnimationFrame(draw);
+            }
+            draw();
+        });
+
+        // Hiệu ứng mở thư
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        envelope.addEventListener('click', () => {
+            letter.classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>
